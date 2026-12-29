@@ -45,10 +45,10 @@ return {
                 repl = repl or 'python3'
 
                 local prefix = ''
-                if repl:match 'python' and not repl:match 'ipython' then
-                  -- Python 3.13+ may require this for terminal REPL behavior.
-                  prefix = 'PYTHON_BASIC_REPL=1 '
-                end
+                -- if repl:match 'python' and not repl:match 'ipython' then
+                --   -- Python 3.13+ may require this for terminal REPL behavior.
+                --   prefix = 'PYTHON_BASIC_REPL=1 '
+                -- end
 
                 return { 'sh', '-c', 'cd ' .. vim.fn.shellescape(dir) .. ' && ' .. prefix .. vim.fn.shellescape(repl) }
               end,
